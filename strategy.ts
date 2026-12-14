@@ -5,7 +5,7 @@
 // most pump.fun coins are launched to be dumped, and ~1.25% fees a side
 // punish churn. Two entries survived that measurement:
 //   1. Dip entry (preferred, larger stake): a coin that already pumped well
-//      above its start price, pulled back 22-50% from its peak, still holds
+//      above its start price, pulled back 25-45% from its peak, still holds
 //      at least 5 SOL of real reserve, and whose creator has not sold a
 //      single token. That combination separates "proven coin, temporary
 //      pullback" from "dev already exited".
@@ -356,7 +356,7 @@ export class SprintStrategy {
     // and the creator has not sold. Buyers returning to a proven coin.
     const dd = coin.peakPrice > 0 ? price / coin.peakPrice : 1;
     const mult = coin.initialPrice > 0 ? price / coin.initialPrice : 1;
-    if (reserveSol >= 5 && age <= 2500 && dd >= 0.50 && dd <= 0.78 && mult > 1.15
+    if (reserveSol >= 5 && age <= 2500 && dd >= 0.55 && dd <= 0.75 && mult > 1.15
         && creatorHolds && flowNet > -0.10) {
       const score = 2 + repeatBonus + Math.min(reserveSol, 30) / 30 - Math.abs(dd - 0.64);
       return { score, price, dip: true, stake: 0.55 };
