@@ -9,7 +9,7 @@ max 5 open positions). Measured on the dev window, chasing confirmed
 momentum and buying every young curve both lose after fees, so this bot
 takes only two entries: (1) dip entries — a coin that pumped well above its
 start price, pulled back 22–50% from its peak, still holds ≥5 SOL of real
-reserve, and whose creator has not sold; and (2) small early entries — a
+reserve, and whose creator has not sold; and (2) only as round-trip pacing insurance, small early entries — a
 young curve whose real reserve crossed 2 SOL while its creator bought a
 modest amount themselves. Creators whose earlier coin in the window reached
 a real reserve get a ranking bonus. Exits bank 65% on a quick +10% scalp,

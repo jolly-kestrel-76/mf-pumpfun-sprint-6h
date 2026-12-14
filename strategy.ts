@@ -107,7 +107,7 @@ export const PARAMS: Params = {
 
 const LAMPORTS = 1_000_000_000;
 const FEE_KEEP = 0.9875; // ~95+30 bps curve fees on the way out
-const ASSUMED_WINDOW_SLOTS = 54_000; // 6h at ~2.5 slots/sec; only used for pacing
+const ASSUMED_WINDOW_SLOTS = 70_000; // 6h at ~2.5 slots/sec; only used for pacing
 const ROUND_TRIP_TARGET = 24; // guardrail is 20; keep a margin
 const QUALIFYING_BUY_SOL = 0.01;
 
@@ -362,12 +362,13 @@ export class SprintStrategy {
       return { score, price, dip: true, stake: 0.55 };
     }
 
-    // Early entry: young curve, real demand arrived, and the creator bought
-    // a modest amount themselves (skin in the game, not a huge bundle they
-    // can dump). Small stake: the size cap is tiny here anyway.
+    // Early entry, only as round-trip pacing insurance: young curve, real
+    // demand arrived, creator bought a modest amount themselves. On the dev
+    // window these bleed, so they never trade while dip entries are keeping
+    // the guardrail pace.
     const minReserve = pacing > 0 ? 1.15 : 2.0;
     const maxAge = pacing === 2 ? 4000 : pacing === 1 ? 1500 : 600;
-    if (reserveSol >= minReserve && reserveSol <= 12 && age <= maxAge && dd >= 0.80
+    if (pacing > 0 && reserveSol >= minReserve && reserveSol <= 12 && age <= maxAge && dd >= 0.80
         && flowNet > -0.05
         && (pacing > 0 || (coin.creatorNetSol >= 0.01 && coin.creatorNetSol < 1.5 && creatorHolds))) {
       const score = 1 + repeatBonus + Math.min(reserveSol, 10) / 20;
